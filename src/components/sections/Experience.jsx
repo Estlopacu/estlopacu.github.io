@@ -27,12 +27,12 @@ function Experience() {
   const [showEarlier, setShowEarlier] = useState(false);
   const jobs = [
     {
-      dates: 'Jan 2026 — Aug 2026',
+      dates: 'Jan 2026 — Jul 2026',
       company: 'Payrails',
       position: 'Senior Full Stack Engineer',
       location: 'Berlin, DE',
       highlight:
-        'Built & launched a new company-website CMS with Next.js and Sanity; improved SEO and engagement; maintained the legacy Webflow site.',
+        'Built & launched a new company-website CMS with Next.js and Sanity, including a reusable component library in Storybook; improved SEO, Core Web Vitals and engagement; maintained the legacy Webflow site.',
     },
     {
       dates: 'Dec 2024 — Dec 2025',
@@ -56,7 +56,7 @@ function Experience() {
       position: 'Senior Full Stack Engineer',
       location: 'Berlin, DE',
       highlight:
-        'A/B tests lifting conversion ~4% in several experiments; company-wide E2E test migration to a Dockerized service; internal TS tracking package adopted across teams; Datadog/Sentry observability for critical services.',
+        'A/B tests lifting conversion ~4% in several experiments; built a Dockerized end-to-end testing service with TestCafe from scratch and led its adoption across teams; internal TS tracking package adopted across teams; Datadog/Sentry observability for critical services.',
     },
     {
       dates: 'Feb 2017 — Dec 2017',
@@ -94,7 +94,7 @@ function Experience() {
           eyebrow="experience"
           title="Where I've worked"
           align="center"
-          subtitle="10+ years across startups and scale-ups — the last six in Berlin."
+          subtitle="10+ years across startups and scale-ups — the last eight in Berlin."
           headingId="experience-heading"
         />
       </div>

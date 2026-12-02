@@ -12,7 +12,15 @@ function About() {
     {
       label: 'languages',
       tone: 'signal',
-      items: ['TypeScript', 'JavaScript', 'PHP', 'HTML', 'CSS'],
+      items: [
+        'TypeScript',
+        'JavaScript',
+        'Python',
+        'SQL',
+        'PHP',
+        'HTML',
+        'CSS',
+      ],
     },
     {
       label: 'frontend',
@@ -29,7 +37,14 @@ function About() {
     },
     {
       label: 'backend',
-      items: ['Node.js', 'Express', 'GraphQL', 'REST APIs', 'Laravel'],
+      items: [
+        'Node.js',
+        'Express',
+        'FastAPI',
+        'GraphQL',
+        'REST APIs',
+        'Laravel',
+      ],
     },
     {
       label: 'infra_cloud',
@@ -37,11 +52,19 @@ function About() {
     },
     {
       label: 'testing',
-      items: ['Playwright', 'Cypress', 'E2E', 'Unit Testing', 'A/B testing'],
+      items: [
+        'Playwright',
+        'Cypress',
+        'TestCafe',
+        'E2E',
+        'Unit Testing',
+        'A/B testing',
+      ],
     },
     { label: 'observability', items: ['PostHog', 'Datadog', 'Sentry'] },
     { label: 'cms', items: ['Sanity', 'Webflow'] },
     { label: 'databases', items: ['PostgreSQL'] },
+    { label: 'ai_personal_projects', items: ['OpenAI API', 'n8n'] },
     {
       label: 'practices',
       items: ['Scrum', 'Mentoring & Coaching', 'SEO', 'Figma'],

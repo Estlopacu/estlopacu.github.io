@@ -32,7 +32,7 @@ function Experience() {
       position: 'Senior Full Stack Engineer',
       location: 'Berlin, DE',
       highlight:
-        'Built & launched a new company-website CMS with Next.js and Sanity; improved SEO and engagement; maintained the legacy Webflow site.',
+        'Built & launched a new company-website CMS with Next.js and Sanity, including a reusable component library in Storybook; improved SEO, Core Web Vitals and engagement; maintained the legacy Webflow site.',
     },
     {
       dates: 'Dec 2024 — Dec 2025',
@@ -94,7 +94,7 @@ function Experience() {
           eyebrow="experience"
           title="Where I've worked"
           align="center"
-          subtitle="10+ years across startups and scale-ups — the last six in Berlin."
+          subtitle="10+ years across startups and scale-ups — the last eight in Berlin."
           headingId="experience-heading"
         />
       </div>

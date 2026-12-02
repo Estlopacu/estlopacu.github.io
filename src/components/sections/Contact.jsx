@@ -9,7 +9,7 @@ function Contact() {
   const education = [
     {
       dates: '2014',
-      title: 'M.Sc. Computer Engineering — Software Development',
+      title: "Master's in Computer Engineering (Software Development)",
       center: 'ULACIT, San José CR',
     },
     {
@@ -17,6 +17,11 @@ function Contact() {
       title: "Bachelor's in Computer Systems",
       center: 'Universidad Fidélitas, San José CR',
     },
+  ];
+  const languages = [
+    { name: 'Spanish', level: 'Native' },
+    { name: 'English', level: 'Fluent' },
+    { name: 'German', level: 'B2' },
   ];
   return (
     <section
@@ -84,6 +89,17 @@ function Contact() {
                 <span className="pf-edu__d">{e.dates}</span>
                 <span className="pf-edu__t">{e.title}</span>
                 <span className="pf-edu__c">{e.center}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="pf-edu">
+          <p className="pf-edu__label">// languages</p>
+          <ul>
+            {languages.map((l) => (
+              <li key={l.name}>
+                <span className="pf-edu__t">{l.name}</span>
+                <span className="pf-edu__c">{l.level}</span>
               </li>
             ))}
           </ul>

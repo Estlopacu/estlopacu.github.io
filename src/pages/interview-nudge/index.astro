@@ -1,11 +1,25 @@
 ---
 import '../../styles/global.css';
 
-const PLAY_URL = null; // set to 'https://play.google.com/store/apps/details?id=com.estlopacu.interviewNudge' once public
-const BETA_URL =
+// Store pages: set once the app is public there.
+const PLAY_URL = null; // 'https://play.google.com/store/apps/details?id=com.estlopacu.interviewNudge'
+const APP_STORE_URL = null; // 'https://apps.apple.com/app/id6844485529'
+
+// Betas anyone can join, no email needed.
+const TESTFLIGHT_URL = 'https://testflight.apple.com/join/UYhxUZ7e';
+// Joining this Google Group adds you to the Play closed beta.
+const PLAY_GROUP_URL = null; // 'https://groups.google.com/g/<group>'
+const PLAY_BETA_URL =
   'https://play.google.com/apps/testing/com.estlopacu.interviewNudge';
-const ctaHref = PLAY_URL ?? BETA_URL;
-const ctaLabel = PLAY_URL ? 'Get it on Google Play' : 'Join the beta';
+// Direct download, no store (latest GitHub release asset).
+const APK_URL =
+  'https://github.com/Estlopacu/estlopacu.github.io/releases/latest/download/interview-nudge.apk';
+
+const iosHref = APP_STORE_URL ?? TESTFLIGHT_URL;
+const iosLabel = APP_STORE_URL ? 'App Store' : 'iOS · TestFlight beta';
+const playHref = PLAY_URL ?? PLAY_BETA_URL;
+const playLabel = PLAY_URL ? 'Google Play' : 'Android · Google Play beta';
+const showPlay = PLAY_URL !== null || PLAY_GROUP_URL !== null;
 
 const screenshots = [
   {
@@ -41,7 +55,7 @@ const screenshots = [
     <title>Interview Nudge: interview concepts, one notification at a time</title>
     <meta
       name="description"
-      content="Stay interview-ready: bite-size concepts delivered as notifications all day. Spaced repetition on Android, no account required."
+      content="Stay interview-ready: bite-size concepts delivered as notifications all day. Spaced repetition on iPhone and Android, no account required."
     />
     <link rel="canonical" href="https://estlopacu.github.io/interview-nudge/" />
 
@@ -143,14 +157,35 @@ const screenshots = [
             <span class="in-prompt">nudge:~$</span> recall --daily
           </p>
           <div class="in-hero__cta reveal" style="transition-delay:.24s">
-            <a class="in-btn in-btn--primary" href={ctaHref}>
-              {ctaLabel}
-            </a>
-            {!PLAY_URL && (
+            <div class="in-hero__buttons">
+              <a class="in-btn in-btn--primary" href={iosHref}>
+                {iosLabel}
+              </a>
+              {showPlay && (
+                <a class="in-btn in-btn--primary" href={playHref}>
+                  {playLabel}
+                </a>
+              )}
+              <a class="in-btn in-btn--secondary" href={APK_URL}>
+                Android · download APK
+              </a>
+            </div>
+            {!APP_STORE_URL && (
               <p class="in-hero__beta-note">
-                Android · closed beta on Google Play
+                iOS: install TestFlight, then open the link on your iPhone.
               </p>
             )}
+            {!PLAY_URL && PLAY_GROUP_URL && (
+              <p class="in-hero__beta-note">
+                Google Play beta: first{' '}
+                <a href={PLAY_GROUP_URL}>join the tester group</a> with your
+                Google account, then open the beta link.
+              </p>
+            )}
+            <p class="in-hero__beta-note">
+              APK: allow installs from your browser. It doesn't auto-update and
+              can't be mixed with the Play version.
+            </p>
           </div>
         </div>
       </section>
@@ -532,11 +567,21 @@ const screenshots = [
     gap: 10px;
   }
 
+  .in-hero__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
   .in-hero__beta-note {
     font-family: var(--font-mono);
     font-size: 12px;
     color: var(--text-muted);
     margin: 0;
+    max-width: 46ch;
+  }
+  .in-hero__beta-note a {
+    color: inherit;
   }
 
   /* ── Deck of cards ────────────────────────────────────────── */
@@ -664,6 +709,11 @@ const screenshots = [
   .in-btn--primary {
     background: var(--brand);
     color: var(--text-inverse);
+  }
+  .in-btn--secondary {
+    border: 1px solid var(--brand);
+    color: var(--brand);
+    padding: 11px 23px;
   }
 
   /* ── How it works ─────────────────────────────────────────── */

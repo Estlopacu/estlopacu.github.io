@@ -1,0 +1,102 @@
+---
+// Spanish translation of ../../privacy/. Keep both in sync.
+import PolicyLayout from '../../../../components/interview-nudge/PolicyLayout.astro';
+
+const email = 'estlopacu@gmail.com';
+---
+
+<PolicyLayout
+  lang="es"
+  title="Interview Nudge — Política de privacidad"
+  description="Política de privacidad de la app Interview Nudge. No recopila ni comparte datos."
+  heading="Interview Nudge: Política de privacidad"
+  updatedLabel="Última actualización"
+  updated="11 de noviembre de 2026"
+  langSwitchLabel="Idioma"
+  backLabel="Interview Nudge"
+>
+  <p>
+    Interview Nudge ("la app") es una herramienta de estudio que te envía
+    notificaciones locales con conceptos de entrevista. Esta política explica
+    qué hace la app con tus datos.
+  </p>
+
+  <h2>Resumen</h2>
+  <p class="callout">
+    <strong>
+      La app no recopila, transmite, vende ni comparte ningún dato personal.
+    </strong>
+    Todo lo que creas se queda en tu dispositivo.
+  </p>
+
+  <h2>Datos guardados en tu dispositivo</h2>
+  <p>La app guarda lo siguiente en una base de datos local en tu teléfono:</p>
+  <ul>
+    <li>
+      Los temas y conceptos que creas o editas, y los conceptos de ejemplo
+      incluidos.
+    </li>
+    <li>
+      Tus ajustes de notificaciones: veces al día, horas activas, días y sonido.
+    </li>
+    <li>
+      Un pequeño registro local de eventos de notificación (programada,
+      mostrada, tocada), que se usa para rotar los conceptos y evitar
+      repeticiones.
+    </li>
+    <li>Tu preferencia de tema (claro, oscuro o el del sistema).</li>
+  </ul>
+  <p>
+    Estos datos nunca salen de tu dispositivo. La app no tiene cuentas, ni
+    servidor, ni conexión a internet propia. Al desinstalar la app o borrar su
+    almacenamiento, se elimina todo.
+  </p>
+
+  <h2>Permisos</h2>
+  <ul>
+    <li>
+      <strong>Notificaciones</strong>: para mostrar los avisos con conceptos.
+      Puedes desactivarlas cuando quieras en los ajustes de tu teléfono.
+    </li>
+    <li>
+      <strong>Alarmas y recordatorios (alarmas exactas)</strong>: opcional;
+      permite que los avisos lleguen a la hora exacta que elijas en vez de que
+      el sistema los retrase.
+    </li>
+    <li>
+      <strong>Ejecutar tras reiniciar / en segundo plano</strong>: para mantener
+      programados los próximos avisos después de reiniciar el teléfono o cuando
+      hace tiempo que no abres la app.
+    </li>
+  </ul>
+
+  <h2>Compartir</h2>
+  <p>
+    Si tocas <strong>Compartir</strong> en un concepto, la app abre el menú de
+    compartir estándar de tu teléfono. Qué compartes y con quién lo decides tú,
+    y pasa por la app que elijas; Interview Nudge no lo ve ni lo guarda.
+  </p>
+
+  <h2>Analítica, anuncios y terceros</h2>
+  <p>
+    La app no incluye SDKs de analítica, publicidad, rastreo ni informes de
+    errores, y no comparte datos con terceros.
+  </p>
+
+  <h2>Menores</h2>
+  <p>
+    La app no está dirigida a menores de 13 años y no recopila datos de nadie a
+    sabiendas.
+  </p>
+
+  <h2>Cambios</h2>
+  <p>
+    Si esta política cambia, la nueva versión se publicará en esta misma
+    dirección con una nueva fecha de "Última actualización".
+  </p>
+
+  <h2>Contacto</h2>
+  <p>
+    Preguntas sobre esta política: <a href={`mailto:${email}`}>{email}</a>
+  </p>
+</PolicyLayout>

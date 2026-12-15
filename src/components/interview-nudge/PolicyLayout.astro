@@ -1,0 +1,165 @@
+---
+import '../../styles/global.css';
+import LangSwitch from './LangSwitch.astro';
+import HreflangLinks from './HreflangLinks.astro';
+import { absolute, landingPath, privacyPath, type Lang } from './i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  heading: string;
+  updatedLabel: string;
+  updated: string;
+  langSwitchLabel: string;
+  backLabel: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  heading,
+  updatedLabel,
+  updated,
+  langSwitchLabel,
+  backLabel,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang} data-theme="terminal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(privacyPath(lang))} />
+    <HreflangLinks path={privacyPath} />
+  </head>
+  <body>
+    <main class="policy">
+      <div class="top">
+        <p class="eyebrow">
+          <span class="eyebrow__muted">// </span>nudge:~$ cat privacy.md
+        </p>
+        <LangSwitch current={lang} path={privacyPath} label={langSwitchLabel} />
+      </div>
+      <h1>{heading}</h1>
+      <p class="meta">
+        {updatedLabel}: {updated}
+      </p>
+
+      <slot />
+
+      <p class="back">
+        <a href={landingPath(lang)}>← {backLabel}</a>
+      </p>
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    background: var(--surface-page);
+    margin: 0;
+  }
+
+  .policy {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 20px 80px;
+    color: var(--text-body);
+    font-family: var(--font-body);
+    line-height: 1.65;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: 0 0 8px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-terminal);
+    margin: 0;
+  }
+  .eyebrow__muted {
+    color: var(--text-muted);
+  }
+
+  .meta {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    margin: 4px 0 32px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 40px);
+    color: var(--text-strong);
+    line-height: 1.2;
+    margin: 0 0 4px;
+  }
+
+  .policy :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--text-strong);
+    line-height: 1.25;
+    margin: 40px 0 8px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .policy :global(.callout) {
+    border-left: 3px solid var(--border-brand);
+    background: color-mix(in srgb, var(--brand) 8%, transparent);
+    padding: 12px 16px;
+    border-radius: 4px;
+  }
+  .policy :global(.callout strong) {
+    color: var(--text-strong);
+  }
+
+  .policy :global(a) {
+    color: var(--text-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .policy :global(a:hover) {
+    color: var(--brand-bright);
+  }
+
+  .policy :global(ul) {
+    padding-left: 20px;
+  }
+  .policy :global(li) {
+    margin: 6px 0;
+  }
+
+  .back {
+    margin-top: 56px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 24px;
+  }
+
+  @media (max-width: 480px) {
+    .policy {
+      padding: 40px 16px 64px;
+    }
+  }
+</style>

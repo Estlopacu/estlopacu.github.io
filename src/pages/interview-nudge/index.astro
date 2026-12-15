@@ -7,9 +7,9 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id6844485529';
 
 // Betas anyone can join, no email needed.
 const TESTFLIGHT_URL = 'https://testflight.apple.com/join/UYhxUZ7e';
-// Joining this Google Group adds you to the Play closed beta. Set back to
-// 'https://groups.google.com/g/interview-nudge-testers' once it takes new members.
-const PLAY_GROUP_URL: string | null = null;
+// Joining this Google Group adds you to the Play closed beta.
+const PLAY_GROUP_URL: string | null =
+  'https://groups.google.com/g/interview-nudge-testers';
 const PLAY_BETA_URL =
   'https://play.google.com/apps/testing/com.estlopacu.interviewNudge';
 // Direct download, no store (latest GitHub release asset).
@@ -178,9 +178,12 @@ const screenshots = [
             )}
             {!PLAY_URL && PLAY_GROUP_URL && (
               <p class="in-hero__beta-note">
-                Google Play beta: first{' '}
-                <a href={PLAY_GROUP_URL}>join the tester group</a> with your
-                Google account, then open the beta link.
+                Google Play beta: 1){' '}
+                <a href={PLAY_GROUP_URL}>join the tester group</a> with the
+                Google account on your phone, 2) open the{' '}
+                <a href={PLAY_BETA_URL}>beta link</a> and tap "Become a tester",
+                3) install from Google Play. Please keep it installed for 14
+                days so we can launch on Play.
               </p>
             )}
             <p class="in-hero__beta-note">

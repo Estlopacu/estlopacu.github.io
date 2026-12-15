@@ -1,0 +1,14 @@
+---
+import { LANGS, absolute, type Lang } from './i18n';
+
+interface Props {
+  path: (lang: Lang) => string;
+}
+
+const { path } = Astro.props;
+---
+
+{LANGS.map((lang) => (
+  <link rel="alternate" hreflang={lang} href={absolute(path(lang))} />
+))}
+<link rel="alternate" hreflang="x-default" href={absolute(path('en'))} />

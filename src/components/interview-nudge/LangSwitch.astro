@@ -1,0 +1,54 @@
+---
+import { LANGS, LANG_LABELS, type Lang } from './i18n';
+
+interface Props {
+  current: Lang;
+  path: (lang: Lang) => string;
+  label: string;
+}
+
+const { current, path, label } = Astro.props;
+---
+
+<nav class="lang-switch" aria-label={label}>
+  {LANGS.map((lang, i) => (
+    <>
+      {i > 0 && (
+        <span class="lang-switch__sep" aria-hidden="true">
+          ·
+        </span>
+      )}
+      {lang === current ? (
+        <span class="lang-switch__current" aria-current="page">
+          {LANG_LABELS[lang]}
+        </span>
+      ) : (
+        <a href={path(lang)} hreflang={lang} lang={lang}>
+          {LANG_LABELS[lang]}
+        </a>
+      )}
+    </>
+  ))}
+</nav>
+
+<style>
+  .lang-switch {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lang-switch a {
+    color: var(--text-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .lang-switch a:hover {
+    color: var(--brand-bright);
+  }
+  .lang-switch__current {
+    color: var(--text-terminal);
+  }
+</style>

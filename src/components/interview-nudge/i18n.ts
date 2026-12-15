@@ -45,7 +45,6 @@ const en = {
   iosBeta: 'iOS · TestFlight beta',
   playStore: 'Google Play',
   playBeta: 'Android · Google Play beta',
-  apk: 'Android · download APK',
   iosBetaNote: 'iOS: install TestFlight, then open the link on your iPhone.',
   playNote: {
     lead: 'Google Play beta: 1)',
@@ -54,8 +53,6 @@ const en = {
     beta: 'beta link',
     rest: 'and tap "Become a tester", 3) install from Google Play. Please keep it installed for 14 days so we can launch on Play.',
   },
-  apkNote:
-    "APK: allow installs from your browser. It doesn't auto-update and can't be mixed with the Play version.",
   how: {
     eyebrow: 'HOW IT WORKS',
     title: 'Three steps, all day long',
@@ -139,7 +136,6 @@ const es: LandingCopy = {
   iosBeta: 'iOS · beta en TestFlight',
   playStore: 'Google Play',
   playBeta: 'Android · beta en Google Play',
-  apk: 'Android · descargar APK',
   iosBetaNote: 'iOS: instala TestFlight y abre el enlace en tu iPhone.',
   playNote: {
     lead: 'Beta de Google Play: 1)',
@@ -148,8 +144,6 @@ const es: LandingCopy = {
     beta: 'enlace de la beta',
     rest: 'y toca "Become a tester" (o "Convertirse en tester"), 3) instala la app desde Google Play. Mantenla instalada 14 días para que podamos publicarla en Play.',
   },
-  apkNote:
-    'APK: permite instalar apps desde tu navegador. No se actualiza sola y no se puede combinar con la versión de Play.',
   how: {
     eyebrow: 'CÓMO FUNCIONA',
     title: 'Tres pasos, durante todo el día',

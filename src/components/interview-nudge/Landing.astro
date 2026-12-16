@@ -74,6 +74,19 @@ const screenshots = [
       name="twitter:image"
       content="https://estlopacu.github.io/interview-nudge/feature-graphic.png"
     />
+    <!-- Before paint, so phones never flash the other store. No JS: both show. -->
+    <script is:inline>
+      (function () {
+        const ua = navigator.userAgent;
+        const os = /android/i.test(ua)
+          ? 'android'
+          : /iPhone|iPad|iPod/.test(ua) ||
+              (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+            ? 'ios'
+            : null;
+        if (os) document.documentElement.setAttribute('data-os', os);
+      })();
+    </script>
   </head>
 
   <body>
@@ -141,20 +154,26 @@ const screenshots = [
           </p>
           <div class="in-hero__cta reveal" style="transition-delay:.24s">
             <div class="in-hero__buttons">
-              <a class="in-btn in-btn--primary" href={iosHref}>
+              <a class="in-btn in-btn--primary" href={iosHref} data-store="ios">
                 {iosLabel}
               </a>
               {showPlay && (
-                <a class="in-btn in-btn--primary" href={playHref}>
+                <a
+                  class="in-btn in-btn--primary"
+                  href={playHref}
+                  data-store="android"
+                >
                   {playLabel}
                 </a>
               )}
             </div>
             {!APP_STORE_URL && (
-              <p class="in-hero__beta-note">{t.iosBetaNote}</p>
+              <p class="in-hero__beta-note" data-store="ios">
+                {t.iosBetaNote}
+              </p>
             )}
             {!PLAY_URL && PLAY_GROUP_URL && (
-              <p class="in-hero__beta-note">
+              <p class="in-hero__beta-note" data-store="android">
                 {t.playNote.lead}{' '}
                 <a href={PLAY_GROUP_URL}>{t.playNote.group}</a>{' '}
                 {t.playNote.afterGroup}{' '}
@@ -541,6 +560,11 @@ const screenshots = [
   }
   .in-hero__beta-note a {
     color: inherit;
+  }
+
+  :global(html[data-os='ios']) [data-store='android'],
+  :global(html[data-os='android']) [data-store='ios'] {
+    display: none;
   }
 
   /* ── Deck of cards ────────────────────────────────────────── */
